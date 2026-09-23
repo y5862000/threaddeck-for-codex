@@ -111,6 +111,7 @@ const {
 } = require("./control-plane");
 const { CodexMicroBootstrap } = require("./micro-bootstrap");
 const { CodexMicroBridge, confirmedMicroThreadSnapshot } = require("./micro-cdp");
+const { readCodexWeeklyUsedPercent } = require("./weekly-usage");
 const {
   framePolicyForDevice,
   normalizeDeviceInfo,
@@ -7035,7 +7036,7 @@ function threadSvg(thread, slot) {
   return applyVoiceTargetOverlay(rendered, thread.id);
 }
 
-async function readUsage() {
+async function readCodexBarUsage() {
   const { stdout } = await execFileAsync(
     CODEXBAR,
     ["usage", "--provider", "codex", "--source", "oauth", "--format", "json", "--json-only"],
@@ -7045,6 +7046,21 @@ async function readUsage() {
   const codex = Array.isArray(rows) ? rows.find((row) => row?.provider === "codex") : null;
   if (!codex?.usage) throw new Error("Codex usage was not returned");
   return codex.usage;
+}
+
+async function readUsage() {
+  let nativeError;
+  try {
+    const usedPercent = await readCodexWeeklyUsedPercent();
+    return { secondary: { usedPercent } };
+  } catch (error) {
+    nativeError = error;
+  }
+  try {
+    return await readCodexBarUsage();
+  } catch (fallbackError) {
+    throw new Error(`Codex weekly usage unavailable (${nativeError.message}; CodexBar: ${fallbackError.message})`);
+  }
 }
 
 async function readGlobalStateSnapshot() {

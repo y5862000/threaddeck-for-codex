@@ -9,7 +9,7 @@ ThreadDeck은 여가 시간에 관리하는 커뮤니티 프로젝트입니다.
 1. ThreadDeck, Codex Desktop, Stream Deck 소프트웨어를 최신 버전으로 업데이트합니다.
 2. [문제 해결](TROUBLESHOOTING.ko.md)을 읽습니다.
 3. Stream Deck에 macOS 손쉬운 사용 권한이 있는지 확인합니다.
-4. 한도 버튼만 실패하면 터미널에서 `codexbar usage --format json`을 실행합니다.
+4. 한도 버튼만 실패하면 Codex Desktop에 로그인되어 있고 주간 한도가 표시되는지 확인합니다. CodexBar를 대체 수단으로 사용한다면 터미널에서 `codexbar usage --format json`을 실행합니다.
 5. 같은 Codex·Stream Deck 버전에서 발생한 기존 이슈를 검색합니다.
 
 버그 신고 양식을 사용하고 macOS, Stream Deck, Codex, ThreadDeck 버전을 적어주세요. 화면을 첨부하기 전 비공개 작업 제목을 예시 문구로 바꿉니다.

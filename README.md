@@ -54,7 +54,7 @@ The overview and gesture demos are generated from the plugin's real SVG key rend
 | Device | Stream Deck Neo |
 | Mac architecture | Apple silicon and Intel |
 | Codex | Codex Desktop installed as `com.openai.codex` |
-| Optional quota key | CodexBar; currently requires macOS 14 or later |
+| Weekly quota key | Codex App Server; CodexBar is an optional fallback |
 
 ### Install
 
@@ -92,7 +92,7 @@ With the Micro bridge connected, these actions use Codex's native internal comma
 | Codex task: Top 1–8 | Starts opening the configured position in the sorted local, pinned-remote, and Side Chat list | Hold at least **0.55 s** to start dictation in that task; release to transcribe, auto-submit, and verify the draft cleared |
 | Microphone | Starts dictation in the verified current composer and pauses supported audio-producing media apps | For a brand-new Side Chat, can use its verified right-side composer before a task UUID exists; keep held while speaking, then release to leave a draft **without submitting** and resume media |
 | Codex command: Send | Verifies the current composer; release before 0.6 s to send Return | Waits for an in-progress task or Side Chat switch; at **0.6 s** the key turns blue, then release to send Command+Return |
-| Weekly quota | — | Release to refresh CodexBar immediately |
+| Weekly quota | — | Release to refresh the Codex quota immediately |
 | Codex command: New task / Side Chat | — | New Task mirrors Current Task's scope: project tasks create inside that project, standalone tasks stay outside projects. Until Codex assigns an ID, Current Task points to a provisional `New task` composer. ThreadDeck uses native `NEW` when context-aware creation is available, with `⇧⌘O` / `⌥⌘O` fallbacks; Side Chat uses native `PARTY` or `⌥⌘S` and keeps the same protected provisional-composer behavior |
 | Reasoning + Fast | Release before 0.6 s to move the next-run level (`LIGHT`–`ULTRA`); the track begins a smooth 320 ms transition immediately from the first tap | Rapid taps are folded into the last ping-pong position. After input settles, ThreadDeck sends one exact model/Effort choice through the mounted power controller when exposed; otherwise it opens `Advanced`, scans the live account/model list, and selects only the final requested level. It never replays every intermediate physical-knob step. Direct Codex changes are mirrored with the same animation. An exact Ultra warning selects only `Use Full access`, never `Continue`. At **0.6 s**, the key toggles next-run Fast mode immediately through Codex's native command. When Fast is verified, the level name remains exactly centered and its bolt sits immediately to the left so a pressing finger does not cover it |
 | Page navigation | — | Choose Previous or Next in the Property Inspector, then release to move through the ThreadDeck pages. The current profile uses Previous on both pages |
@@ -127,7 +127,7 @@ Both Send actions fire on release. A tap sends Return. The elapsed-time threshol
 |---|---|
 | <img src="docs/media/working-task-key.png" width="104" alt="Working task key"> | The header shows the current phase. The pin precedes the title, the timer updates every second, and the track plus lightning cue preserve the Effort and Fast/standard setting of the **turn already running**. A target at the timer's left marks an unfinished goal; while it is present, the timer is the whole goal's accumulated time rather than only the latest turn. An amber `+N` is the observed queued-follow-up count. |
 | <img src="docs/media/completed-task-key.png" width="104" alt="Completed task key"> | The check and frozen timer mean the latest observed turn completed. Completed cards hide the fast-service lightning cue so the check remains the single status signal. The final duration is never rewritten by a later resume observation. |
-| <img src="docs/media/quota-key.png" width="104" alt="Weekly quota key"> | Optional remaining weekly capacity from CodexBar. The last good value appears immediately during page changes and survives a transient refresh failure. |
+| <img src="docs/media/quota-key.png" width="104" alt="Weekly quota key"> | Remaining weekly capacity from Codex. The last good value appears immediately during page changes and survives a transient refresh failure. |
 | <img src="docs/media/side-chat-key.png" width="104" alt="Side Chat key"> | A workflow action using the same light/dark visual system as task cards. |
 
 Task status uses a small, consistent vocabulary: active blue/purple, current phase, pin, live or frozen time, amber queue count, completion check, error/stopped state, and the green completion pulse. An unviewed completion keeps breathing green across plugin restarts and clears only after the exact task is opened. Light appearance preserves the same hierarchy.
@@ -162,16 +162,16 @@ The bundled recommended Stream Deck Neo profile has two Codex-only pages and can
 1. **Dashboard** — quota and three configured Codex command keys on the top row; a Current-configured Codex task, combined reasoning/Fast, microphone, and back navigation on the bottom row.
 2. **Tasks** — seven copies of the same Codex task action configured as Top 1–7, plus back navigation. Add another copy and choose Top 8 in its Property Inspector for a custom layout.
 
-## Optional weekly quota ring
+## Weekly quota ring
 
-Every feature except the quota key works without CodexBar.
+The quota key reads the seven-day window from Codex's local App Server. It works without CodexBar when Codex Desktop is signed in and reports a weekly limit. CodexBar remains an optional fallback for installations where that window is unavailable:
 
 ```sh
 brew install --cask codexbar
 codexbar usage --format json
 ```
 
-Open [CodexBar](https://github.com/steipete/CodexBar) once, enable Codex in its provider settings, and confirm the command returns JSON. Common Homebrew paths are detected automatically; set `CODEXBAR_PATH` only for a custom install. ThreadDeck prefetches and caches the last successful value while any of its pages is visible.
+If using the fallback, open [CodexBar](https://github.com/steipete/CodexBar) once, enable Codex in its provider settings, and confirm the command returns JSON. Common Homebrew paths are detected automatically; set `CODEXBAR_PATH` only for a custom install. ThreadDeck prefetches and caches the last successful value while any of its pages is visible.
 
 ## Local-first and privacy boundaries
 
@@ -186,7 +186,8 @@ ThreadDeck has no account, telemetry, analytics, update server, or cloud backend
 | `~/Library/Application Support/ThreadDeck/bin/keybridge-<sha256>` | Local executable cache | Content-addressed copy of the packaged native helper, used so Marketplace DRM can keep the distributed plugin immutable; contains executable code only and no user data |
 | Codex renderer bridge on loopback | Local read/control | Reuses a persistent process-owned endpoint when available. Otherwise it verifies the loaded Electron framework's inspector fuse and rechecks the Codex process identity before signaling. Unsupported or unverifiable builds skip activation. On supported builds it opens the loopback inspector, verifies the listener owner, prepares an authenticated mode-`0600` Unix-domain command socket, and closes its inspector before the first key press. Commands reuse that socket; passive polling never does |
 | `codex-micro-bootstrap-v1.json` and `codex-micro-bridge.json` | Local read/write | Process generation, loopback port, health, cooldown, and numeric timestamps only; no title, prompt, transcript, or credential |
-| CodexBar CLI | Optional child process | Weekly remaining quota only; CodexBar has its own provider behavior |
+| Codex App Server | Local child process | Read the signed-in account's weekly quota through `account/rateLimits/read`; no credentials are stored by ThreadDeck |
+| CodexBar CLI | Optional fallback child process | Weekly remaining quota when the Codex App Server cannot provide it |
 | Stream Deck plugin socket | Localhost | Receive key events and send rendered key images |
 | macOS Accessibility and Core Audio | Local system APIs | Keyboard/media actions, focused-composer checks, fixed goal status/time labels, queue counts, remote selection, and push-to-talk audio handling |
 
@@ -206,7 +207,7 @@ ThreadDeck never writes to Codex database or session files, but a physical key p
 | Remote task is missing | Open that computer once in Codex, then explicitly pin the task |
 | Remote task reports a duplicate | Give the tasks distinct titles or leave only one pinned |
 | `State unavailable` appears | Update to the latest release and keep Codex open while ThreadDeck retries with the last good list; if it persists, restart Stream Deck and report the two app versions |
-| Weekly quota is unavailable | Run `codexbar usage --format json` and enable Codex in CodexBar |
+| Weekly quota is unavailable | Confirm Codex Desktop is signed in and displays a weekly limit. If using CodexBar as a fallback, run `codexbar usage --format json` and enable its Codex provider |
 
 See the full [Troubleshooting guide](docs/TROUBLESHOOTING.md) if the first check does not solve it.
 

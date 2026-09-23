@@ -114,13 +114,13 @@ Codex에서 해당 작업을 열어 대기 동작이 보이게 하고 손쉬운 
 
 ## 한도 버튼에 숫자가 없습니다
 
-CodexBar를 설치하고 터미널에서 아래 명령이 작동하는지 확인합니다.
+Codex Desktop에 로그인되어 있고 주간 한도가 표시되는지 확인하세요. ThreadDeck은 Codex의 로컬 App Server에서 7일 한도를 읽습니다. 값을 받을 수 없다면 CodexBar를 선택적 대체 수단으로 설치하고 터미널에서 아래 명령을 확인하세요.
 
 ```sh
 codexbar usage --format json
 ```
 
-ThreadDeck은 `CODEXBAR_PATH`, `~/.local/bin/codexbar`, `/opt/homebrew/bin/codexbar`, `/usr/local/bin/codexbar`, `PATH` 순서로 찾습니다. 모든 ThreadDeck 페이지에서 한도를 미리 읽고 일시적인 실패 중에는 마지막 정상 값을 유지합니다.
+대체 수단을 사용할 때 ThreadDeck은 `CODEXBAR_PATH`, `~/.local/bin/codexbar`, `/opt/homebrew/bin/codexbar`, `/usr/local/bin/codexbar`, `PATH` 순서로 찾습니다. 모든 ThreadDeck 페이지에서 한도를 미리 읽고 일시적인 실패 중에는 마지막 정상 값을 유지합니다.
 
 ## 라이트·다크 모드가 잘못 표시됩니다
 
