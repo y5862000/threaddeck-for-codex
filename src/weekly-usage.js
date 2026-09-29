@@ -7,12 +7,19 @@ const path = require("node:path");
 
 const WEEK_MINS = 7 * 24 * 60;
 
-function resolveCodexBinary(home = os.homedir()) {
+function resolveCodexBinary(home = os.homedir(), {
+  binaryPath = process.env.CODEX_BINARY_PATH,
+  accessSync = fs.accessSync
+} = {}) {
   const candidates = [
-    process.env.CODEX_BINARY_PATH,
+    binaryPath,
+    "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
     "/Applications/ChatGPT.app/Contents/Resources/codex",
+    "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
     "/Applications/Codex.app/Contents/Resources/codex",
+    path.join(home, "Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"),
     path.join(home, "Applications/ChatGPT.app/Contents/Resources/codex"),
+    path.join(home, "Applications/Codex.app/Contents/Resources/codex-cli/bin/codex"),
     path.join(home, "Applications/Codex.app/Contents/Resources/codex"),
     path.join(home, ".local/bin/codex"),
     "/opt/homebrew/bin/codex",
@@ -20,7 +27,7 @@ function resolveCodexBinary(home = os.homedir()) {
   ].filter(Boolean);
   for (const candidate of candidates) {
     try {
-      fs.accessSync(candidate, fs.constants.X_OK);
+      accessSync(candidate, fs.constants.X_OK);
       return candidate;
     } catch {
       // Keep looking for an installed Codex binary.

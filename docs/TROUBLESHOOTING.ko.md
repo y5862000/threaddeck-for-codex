@@ -120,6 +120,8 @@ Codex Desktop에 로그인되어 있고 주간 한도가 표시되는지 확인�
 codexbar usage --format json
 ```
 
+Codex Desktop 업데이트 후 한도 갱신이 멈췄다면 ThreadDeck을 업데이트하세요. 새 앱 번들의 내장 CLI는 `Contents/Resources/codex-cli/bin/codex`, 이전 번들은 `Contents/Resources/codex`에 있을 수 있습니다. ThreadDeck은 CLI 대체 수단보다 먼저 `/Applications`와 `~/Applications`의 두 경로를 확인하므로 현재 앱 번들은 Stream Deck의 `PATH`에 Node.js가 없어도 작동합니다. `CODEX_BINARY_PATH`로 위치를 직접 지정할 수 있습니다.
+
 대체 수단을 사용할 때 ThreadDeck은 `CODEXBAR_PATH`, `~/.local/bin/codexbar`, `/opt/homebrew/bin/codexbar`, `/usr/local/bin/codexbar`, `PATH` 순서로 찾습니다. 모든 ThreadDeck 페이지에서 한도를 미리 읽고 일시적인 실패 중에는 마지막 정상 값을 유지합니다.
 
 ## 라이트·다크 모드가 잘못 표시됩니다

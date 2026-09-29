@@ -6,8 +6,45 @@ const test = require("node:test");
 
 const {
   readCodexWeeklyUsedPercent,
+  resolveCodexBinary,
   weeklyUsedPercent
 } = require("../src/weekly-usage");
+
+test("weekly quota finds current and legacy Codex bundles without relying on PATH", async (t) => {
+  const home = "/test-home";
+  const homebrew = "/opt/homebrew/bin/codex";
+  const cases = [
+    ["current ChatGPT bundle", "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"],
+    ["current Codex bundle", "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex"],
+    ["per-user ChatGPT bundle", `${home}/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex`],
+    ["per-user Codex bundle", `${home}/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex`],
+    ["legacy bundle", "/Applications/ChatGPT.app/Contents/Resources/codex"],
+    ["CLI fallback", homebrew]
+  ];
+  for (const [name, expected] of cases) {
+    await t.test(name, () => {
+      const available = new Set([expected, homebrew]);
+      assert.equal(resolveCodexBinary(home, {
+        binaryPath: "",
+        accessSync: (candidate) => {
+          if (!available.has(candidate)) throw new Error("not executable");
+        }
+      }), expected);
+    });
+  }
+});
+
+test("weekly quota respects an explicit Codex path and rejects missing executables", () => {
+  const binaryPath = "/custom/codex";
+  assert.equal(resolveCodexBinary("/test-home", {
+    binaryPath,
+    accessSync: () => {}
+  }), binaryPath);
+  assert.equal(resolveCodexBinary("/test-home", {
+    binaryPath,
+    accessSync: () => { throw new Error("not executable"); }
+  }), null);
+});
 
 test("weekly quota selects the seven-day Codex window regardless of its position", () => {
   assert.equal(weeklyUsedPercent({

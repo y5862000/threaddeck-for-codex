@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Find the bundled Codex CLI in the new `codex-cli/bin/codex` layout after Desktop updates, preserving legacy and per-user app paths. Weekly quota no longer falls through to a Homebrew CLI that requires Node.js in Stream Deck's `PATH` when the current bundled CLI is available.
 - Read the weekly quota from Codex's local App Server, including accounts where the seven-day window is the only returned window. Keep CodexBar as an optional fallback and preserve the last successful value during transient failures.
 - Keep fixture verification offline: mock New Task state reads and permission checks, skip native startup/cleanup in contract modes, and fail verification before any external command, connection, process signal, or file write.
 - Guard inspector bootstrap against Codex builds that disable `SIGUSR1` activation. ThreadDeck checks the loaded Electron framework's inspector fuse and rechecks the process identity before signaling; disabled or unverifiable builds use the existing safe fallback without sending the signal. Existing process-owned inspector connections remain usable.
