@@ -6,7 +6,8 @@
 Codex 로컬 상태(~/.codex) ───────────────┐
 Codex 렌더러(임의 127.0.0.1 CDP) ────────┼─ src/plugin.js ── 로컬 WebSocket ── Stream Deck
 Codex 손쉬운 사용 메타데이터 ────────────┤          │
-CodexBar CLI(사용량만) ──────────────────┘          ├─ control-plane.js
+Codex App Server(주간 사용량) ────────────┤          ├─ control-plane.js
+CodexBar CLI(선택적 대체 수단) ──────────┘          │
                                                        ├─ micro-cdp.js(우선)
                                                        ├─ src/*.js 도메인 모듈
                                                        └─ keybridge(기존 방식+macOS 오디오·AX)
@@ -32,7 +33,7 @@ ThreadDeck 런타임은 외부 의존성 없이 동작합니다. Node.js 프로�
 - 현재 Desktop 세션을 추적해 닫힌 임시 사이드챗이 일반 작업처럼 다시 나타나는 현상 방지
 - ThreadDeck 소유 144 × 144 버튼 전체를 SVG로 렌더링
 - 작업 중 추론 단서, 대기열 진행 알림, 완료 펄스 애니메이션
-- 선택적인 주간 한도 값 확인을 위해 CodexBar 호출
+- 로컬 Codex App Server에서 7일 한도를 읽고 필요하면 CodexBar 사용
 - 키보드·미디어·음성 입력 동작을 `keybridge`에 위임
 - 음성 입력 미디어 전환을 소유권 lease 뒤에서 직렬화해 여러 음성 버튼이 겹쳐도 한 번만 멈추고 마지막 소유자만 재생을 재개하도록 관리
 - 작업 버튼을 누르고 있으면 해당 작업을 열고 후속 요청을 받아쓴 뒤 텍스트 지문으로 완료를 확인해 버튼을 놓은 후 제출

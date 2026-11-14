@@ -6,7 +6,8 @@
 Codex local state (~/.codex) ───────────────┐
 Codex renderer (random 127.0.0.1 CDP) ──────┼─ src/plugin.js ── localhost WebSocket ── Stream Deck
 Codex Accessibility metadata ───────────────┤          │
-CodexBar CLI (usage only) ──────────────────┘          ├─ control-plane.js
+Codex App Server (weekly usage) ──────────────┤          ├─ control-plane.js
+CodexBar CLI (optional fallback) ───────────┘          │
                                                        ├─ micro-cdp.js (preferred)
                                                        ├─ src/*.js domain modules
                                                        └─ keybridge (legacy + macOS audio/AX)
@@ -32,7 +33,7 @@ It:
 - tracks the active Desktop session so closed temporary Side Chats do not reappear as ordinary tasks;
 - renders every ThreadDeck-owned 144 × 144 key as SVG;
 - animates active reasoning cues, queue-advance acknowledgements, and completion pulses;
-- invokes CodexBar for the optional weekly quota value;
+- reads the seven-day quota window through the local Codex App Server and falls back to CodexBar when needed;
 - delegates keyboard, media, and push-to-talk operations to `keybridge`;
 - serializes push-to-talk media transitions behind an owner lease, so overlapping voice holds share one pause and only the final owner can resume playback;
 - lets a held task key open that task, dictate a follow-up, detect transcription completion using text fingerprints, and submit it on release;

@@ -114,13 +114,15 @@ Update to the latest release. Temporary Side Chats are scoped to the current Cod
 
 ## The quota key has no number
 
-Install CodexBar and confirm this works in Terminal:
+Confirm Codex Desktop is signed in and shows a weekly limit. ThreadDeck reads the seven-day window from Codex's local App Server. If that window is unavailable, install CodexBar as an optional fallback and confirm this works in Terminal:
 
 ```sh
 codexbar usage --format json
 ```
 
-ThreadDeck searches `CODEXBAR_PATH`, `~/.local/bin/codexbar`, `/opt/homebrew/bin/codexbar`, `/usr/local/bin/codexbar`, and then `PATH`. It prefetches quota on every visible ThreadDeck page and keeps the last successful value during a transient failure.
+If the key stopped updating after a Codex Desktop update, update ThreadDeck. The bundled CLI can be at `Contents/Resources/codex-cli/bin/codex` in newer app bundles or `Contents/Resources/codex` in older ones. ThreadDeck checks both layouts in `/Applications` and `~/Applications` before CLI fallbacks, so the current app bundle does not require Node.js in Stream Deck's `PATH`. `CODEX_BINARY_PATH` can override this location.
+
+For the fallback, ThreadDeck searches `CODEXBAR_PATH`, `~/.local/bin/codexbar`, `/opt/homebrew/bin/codexbar`, `/usr/local/bin/codexbar`, and then `PATH`. It prefetches quota on every visible ThreadDeck page and keeps the last successful value during a transient failure.
 
 ## The wrong light or dark appearance is shown
 

@@ -10,7 +10,7 @@ OpenAI, ChatGPT, Codex는 OpenAI, L.L.C.의 상표입니다. Elgato와 Stream De
 
 ThreadDeck 이름, `assets/plugin.svg`의 독자적인 마크, 플러그인 아이콘, 이 저장소가 생성한 문서 렌더는 저장소의 MIT 라이선스에 포함됩니다.
 
-선택 기능인 사용량 표시는 독립적인 MIT 라이선스 프로젝트 [CodexBar](https://github.com/steipete/CodexBar)를 별도 실행 파일로 호출합니다. CodexBar는 이 저장소에 포함되지 않습니다.
+사용량 표시는 Codex의 로컬 App Server를 사용합니다. 선택적 대체 수단인 독립적인 MIT 라이선스 프로젝트 [CodexBar](https://github.com/steipete/CodexBar)는 별도 실행 파일로 호출되며 이 저장소에 포함되지 않습니다.
 
 `reference/codex-micro-protocol/`의 연구용 스냅샷에는
 [codex-micro-stream-deck-emulator](https://github.com/mpociot/codex-micro-stream-deck-emulator)에서

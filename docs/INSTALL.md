@@ -42,7 +42,7 @@ If **ThreadDeck for Codex** already appears in the profile menu, do not import t
 
 When the Micro bridge is connected, Effort, Fast mode, Side Chat, normal Send, New Task, push-to-talk, and six native task slots use Codex's own internal events. New Task mirrors the Current Task scope: it stays in the same project or remains standalone. The shortcuts above remain important as a compatibility fallback. ThreadDeck's eight-card monitor, queues, goals, remote tasks, and non-Micro-slot navigation continue to use its existing read-only state and verified macOS adapter.
 
-ThreadDeck does not need Screen Recording or Full Disk Access. The optional quota key needs [CodexBar](https://github.com/steipete/CodexBar); every other key works without it.
+ThreadDeck does not need Screen Recording or Full Disk Access. The quota key reads Codex's weekly limit directly; [CodexBar](https://github.com/steipete/CodexBar) is an optional fallback.
 
 ## If a key warns about setup
 
