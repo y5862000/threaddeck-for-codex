@@ -4,6 +4,15 @@
 
 <h1 align="center">ThreadDeck for Codex</h1>
 
+> [!IMPORTANT]
+> **유지보수 종료 — 2026년 11월 14일**
+> 이 프로젝트의 유지보수를 종료하고 저장소를 읽기 전용으로 보관합니다. 앞으로 버그 수정, 호환성 업데이트, 새 릴리스, 이슈 대응 및 PR 검토를 진행하지 않습니다.
+>
+> 기존 소스 코드와 릴리스는 MIT 라이선스로 계속 이용할 수 있습니다. 필요하신 분은 포크하여 직접 유지보수하실 수 있습니다. 향후 Codex, macOS 또는 Stream Deck 버전과의 호환성은 보장하지 않습니다.
+>
+> ThreadDeck을 사용하고, 문제를 알려 주고, 기여해 주신 모든 분께 감사드립니다. 아래 문서는 마지막으로 유지보수하던 버전을 설명합니다.
+
+
 <p align="center"><strong>Stream Deck에서 Codex를 조작하는 오픈소스 물리 대시보드.</strong></p>
 
 <p align="center">
@@ -15,7 +24,7 @@
   <a href="https://github.com/y5862000/threaddeck-for-codex/releases/latest"><img alt="최신 릴리스" src="https://img.shields.io/github/v/release/y5862000/threaddeck-for-codex?include_prereleases&style=flat-square"></a>
   <a href="https://github.com/y5862000/threaddeck-for-codex/actions/workflows/ci.yml"><img alt="CI 상태" src="https://img.shields.io/github/actions/workflow/status/y5862000/threaddeck-for-codex/ci.yml?style=flat-square&label=build"></a>
   <a href="../LICENSE"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-10A37F?style=flat-square"></a>
-  <img alt="정식" src="https://img.shields.io/badge/status-stable-22C55E?style=flat-square">
+  <img alt="유지보수 종료" src="https://img.shields.io/badge/status-archived-808080?style=flat-square">
   <img alt="macOS 13 이상" src="https://img.shields.io/badge/macOS-13%2B-111111?style=flat-square">
   <img alt="Stream Deck" src="https://img.shields.io/badge/device-Stream%20Deck-111111?style=flat-square">
 </p>

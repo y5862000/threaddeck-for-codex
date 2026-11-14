@@ -4,6 +4,15 @@
 
 <h1 align="center">ThreadDeck for Codex</h1>
 
+> [!IMPORTANT]
+> **Maintenance ended — November 14, 2026**
+> This project is no longer maintained, and this repository is archived. No further bug fixes, compatibility updates, releases, issue triage, or pull request reviews are planned.
+>
+> Existing source code and releases remain available under the MIT license. You are welcome to fork the project and maintain your own version. Compatibility with future Codex, macOS, or Stream Deck versions is not guaranteed.
+>
+> Thank you to everyone who tried ThreadDeck, reported issues, and contributed. The documentation below describes the last maintained version.
+
+
 <p align="center"><strong>An open-source physical dashboard for Codex on Stream Deck.</strong></p>
 
 <p align="center">
@@ -15,7 +24,7 @@
   <a href="https://github.com/y5862000/threaddeck-for-codex/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/y5862000/threaddeck-for-codex?include_prereleases&style=flat-square"></a>
   <a href="https://github.com/y5862000/threaddeck-for-codex/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/y5862000/threaddeck-for-codex/ci.yml?style=flat-square&label=build"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-10A37F?style=flat-square"></a>
-  <img alt="Stable" src="https://img.shields.io/badge/status-stable-22C55E?style=flat-square">
+  <img alt="Archived" src="https://img.shields.io/badge/status-archived-808080?style=flat-square">
   <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-111111?style=flat-square">
   <img alt="Stream Deck" src="https://img.shields.io/badge/device-Stream%20Deck-111111?style=flat-square">
 </p>
